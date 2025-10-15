@@ -1,0 +1,45 @@
+[gd_scene load_steps=5 format=3 uid="uid://cwqo5b3ic0t2a"]
+
+[ext_resource type="Texture2D" uid="uid://bfsrj0jtth30h" path="res://Sprites/HowHigh.png" id="1_2m1tf"]
+[ext_resource type="Script" path="res://Code/how_high.gd" id="1_6e36r"]
+[ext_resource type="AudioStream" uid="uid://ttmviue1ojr5" path="res://Sounds/RadarBGM.mp3" id="2_iy57r"]
+[ext_resource type="PackedScene" uid="uid://ckrsvxwcxw4uv" path="res://Scenes/ui.tscn" id="4_hpl0s"]
+
+[node name="HowHigh" type="Node2D"]
+process_mode = 3
+script = ExtResource("1_6e36r")
+
+[node name="Background" type="Sprite2D" parent="."]
+texture_filter = 1
+texture = ExtResource("1_2m1tf")
+centered = false
+
+[node name="SFX" type="AudioStreamPlayer" parent="."]
+process_mode = 3
+stream = ExtResource("2_iy57r")
+autoplay = true
+
+[node name="C1" type="ColorRect" parent="."]
+offset_left = 33.0
+offset_top = 104.0
+offset_right = 135.0
+offset_bottom = 200.0
+color = Color(0, 0, 0, 1)
+
+[node name="C2" type="ColorRect" parent="."]
+offset_left = 33.0
+offset_top = 104.0
+offset_right = 135.0
+offset_bottom = 168.0
+color = Color(0, 0, 0, 1)
+
+[node name="C3" type="ColorRect" parent="."]
+offset_left = 33.0
+offset_top = 104.0
+offset_right = 135.0
+offset_bottom = 136.0
+color = Color(0, 0, 0, 1)
+
+[node name="Ui" parent="." instance=ExtResource("4_hpl0s")]
+
+[connection signal="finished" from="SFX" to="." method="_on_sfx_finished"]

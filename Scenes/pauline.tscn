@@ -1,0 +1,198 @@
+[gd_scene load_steps=14 format=3 uid="uid://ctmc10fafqyh0"]
+
+[ext_resource type="Script" path="res://Code/pauline.gd" id="1_4n3db"]
+[ext_resource type="Texture2D" uid="uid://cy6p8j5f0m4xl" path="res://Sprites/Heart.png" id="1_72g66"]
+[ext_resource type="Texture2D" uid="uid://d21bhyuh6cbjd" path="res://Sprites/Pauline.png" id="2_i3p7n"]
+[ext_resource type="Texture2D" uid="uid://28pfeo57wls2" path="res://Sprites/Mario.png" id="3_r7b0f"]
+[ext_resource type="AudioStream" uid="uid://rwmhkbwf1ra" path="res://Sounds/Win.mp3" id="5_0u5qt"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ptv8e"]
+atlas = ExtResource("2_i3p7n")
+region = Rect2(0, 0, 23, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u08bw"]
+atlas = ExtResource("2_i3p7n")
+region = Rect2(24, 0, 24, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7lds5"]
+atlas = ExtResource("2_i3p7n")
+region = Rect2(45, 0, 22, 22)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_acel2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ptv8e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u08bw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ptv8e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u08bw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ptv8e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u08bw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ptv8e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u08bw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ptv8e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ptv8e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ptv8e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ptv8e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ptv8e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ptv8e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ptv8e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ptv8e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ptv8e")
+}],
+"loop": true,
+"name": &"default",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7lds5")
+}],
+"loop": true,
+"name": &"win",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xdryl"]
+atlas = ExtResource("2_i3p7n")
+region = Rect2(103, 0, 24, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4y67h"]
+atlas = ExtResource("2_i3p7n")
+region = Rect2(70, 0, 26, 22)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_uxdu3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xdryl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4y67h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xdryl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4y67h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xdryl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4y67h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xdryl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4y67h")
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}],
+"loop": true,
+"name": &"default",
+"speed": 8.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tq0nn"]
+size = Vector2(35, 3)
+
+[node name="Pauline" type="Node2D"]
+position = Vector2(99.5, 45)
+script = ExtResource("1_4n3db")
+
+[node name="Heart" type="Sprite2D" parent="."]
+visible = false
+texture_filter = 1
+position = Vector2(17.5, -15)
+texture = ExtResource("1_72g66")
+hframes = 2
+
+[node name="Mario" type="Sprite2D" parent="Heart"]
+texture_filter = 1
+position = Vector2(14, 11.5)
+texture = ExtResource("3_r7b0f")
+flip_h = true
+vframes = 22
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_acel2")
+animation = &"win"
+autoplay = "default"
+
+[node name="Help" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+position = Vector2(18.5, -9)
+sprite_frames = SubResource("SpriteFrames_uxdu3")
+autoplay = "default"
+
+[node name="AreaPauline" type="Area2D" parent="." groups=["pauline"]]
+position = Vector2(0, -2)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaPauline"]
+position = Vector2(17, 0.5)
+shape = SubResource("RectangleShape2D_tq0nn")
+
+[node name="Win" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_0u5qt")
+
+[connection signal="finished" from="Win" to="." method="_on_win_finished"]

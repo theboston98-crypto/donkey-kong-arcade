@@ -1,0 +1,97 @@
+[gd_scene load_steps=11 format=3 uid="uid://cf7aj6rxyeu2y"]
+
+[ext_resource type="Script" path="res://Code/DonkeyKong.gd" id="1_7kvo2"]
+[ext_resource type="Texture2D" uid="uid://dkwxnc3d01md4" path="res://Sprites/DonkeyKong.png" id="2_qdj4x"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nqc5u"]
+atlas = ExtResource("2_qdj4x")
+region = Rect2(49, 0, 49, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pxb84"]
+atlas = ExtResource("2_qdj4x")
+region = Rect2(98, 0, 49, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eiaxx"]
+atlas = ExtResource("2_qdj4x")
+region = Rect2(0, 0, 49, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8ti8c"]
+atlas = ExtResource("2_qdj4x")
+region = Rect2(0, 0, 49, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_upoy3"]
+atlas = ExtResource("2_qdj4x")
+region = Rect2(147, 0, 49, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jth44"]
+atlas = ExtResource("2_qdj4x")
+region = Rect2(196, 0, 49, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cystl"]
+atlas = ExtResource("2_qdj4x")
+region = Rect2(245, 0, 49, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_dm1xh"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nqc5u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pxb84")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nqc5u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pxb84")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eiaxx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eiaxx")
+}],
+"loop": false,
+"name": &"bang",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8ti8c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_upoy3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jth44")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cystl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8ti8c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8ti8c")
+}],
+"loop": true,
+"name": &"default",
+"speed": 3.0
+}]
+
+[node name="Donkey Kong" type="Node2D"]
+position = Vector2(69, 79)
+script = ExtResource("1_7kvo2")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+position = Vector2(-27.035, -10.96)
+sprite_frames = SubResource("SpriteFrames_dm1xh")
+autoplay = "default"
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 0.5
+one_shot = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

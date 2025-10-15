@@ -1,0 +1,96 @@
+[gd_scene load_steps=3 format=3 uid="uid://ckrsvxwcxw4uv"]
+
+[ext_resource type="FontFile" uid="uid://78hu8cfrky1w" path="res://Sprites/ARCADE_N.TTF" id="1_1mb76"]
+[ext_resource type="Texture2D" uid="uid://dn4hs1kjj2fel" path="res://Sprites/MarioLifeUi.png" id="2_a8ap8"]
+
+[node name="Ui" type="CanvasLayer"]
+
+[node name="Graphics" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Points" type="Label" parent="Graphics"]
+texture_filter = 1
+layout_mode = 0
+offset_left = -60.0
+offset_top = 8.0
+offset_right = 56.0
+offset_bottom = 31.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("1_1mb76")
+theme_override_font_sizes/font_size = 8
+text = "000000"
+horizontal_alignment = 2
+
+[node name="HighScore" type="Label" parent="Graphics"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 20.0
+offset_top = 8.0
+offset_right = 136.0
+offset_bottom = 31.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("1_1mb76")
+theme_override_font_sizes/font_size = 8
+text = "000000"
+horizontal_alignment = 2
+
+[node name="Time" type="Label" parent="Graphics"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 93.0
+offset_top = 47.0
+offset_right = 209.0
+offset_bottom = 70.0
+theme_override_colors/font_color = Color(0, 1, 1, 1)
+theme_override_fonts/font = ExtResource("1_1mb76")
+theme_override_font_sizes/font_size = 8
+text = "5000"
+horizontal_alignment = 2
+
+[node name="LevelDifl" type="Label" parent="Graphics"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 184.0
+offset_top = 23.0
+offset_right = 300.0
+offset_bottom = 46.0
+theme_override_colors/font_color = Color(0, 0, 0.87451, 1)
+theme_override_fonts/font = ExtResource("1_1mb76")
+theme_override_font_sizes/font_size = 8
+text = "1"
+
+[node name="Life1" type="Sprite2D" parent="Graphics"]
+texture_filter = 1
+position = Vector2(53, 28)
+texture = ExtResource("2_a8ap8")
+
+[node name="Life2" type="Sprite2D" parent="Graphics"]
+texture_filter = 1
+position = Vector2(45, 28)
+texture = ExtResource("2_a8ap8")
+
+[node name="Life3" type="Sprite2D" parent="Graphics"]
+texture_filter = 1
+position = Vector2(37, 28)
+texture = ExtResource("2_a8ap8")
+
+[node name="Life4" type="Sprite2D" parent="Graphics"]
+visible = false
+texture_filter = 1
+position = Vector2(29, 28)
+texture = ExtResource("2_a8ap8")
+
+[node name="Life5" type="Sprite2D" parent="Graphics"]
+visible = false
+texture_filter = 1
+position = Vector2(21, 28)
+texture = ExtResource("2_a8ap8")
+
+[node name="Life6" type="Sprite2D" parent="Graphics"]
+visible = false
+texture_filter = 1
+position = Vector2(13, 28)
+texture = ExtResource("2_a8ap8")

@@ -1,0 +1,129 @@
+[gd_scene load_steps=11 format=3 uid="uid://b8t44wugdvn2e"]
+
+[ext_resource type="Texture2D" uid="uid://d1mf3re0ihgnn" path="res://Sprites/FireOilBarrel.png" id="1_682qe"]
+[ext_resource type="Script" path="res://Code/FireOilBarrel.gd" id="1_wuiia"]
+[ext_resource type="Script" path="res://Code/Fire.gd" id="2_s4ob2"]
+[ext_resource type="Texture2D" uid="uid://csqssqy84tbr2" path="res://Sprites/OilBarrel.png" id="3_g4a63"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hq6kc"]
+size = Vector2(16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_11ifq"]
+atlas = ExtResource("1_682qe")
+region = Rect2(0, 0, 17, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ya4xt"]
+atlas = ExtResource("1_682qe")
+region = Rect2(24, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ntk5f"]
+atlas = ExtResource("1_682qe")
+region = Rect2(46, 0, 20, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t5jmo"]
+atlas = ExtResource("1_682qe")
+region = Rect2(69, 0, 23, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4bc5j"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_11ifq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ya4xt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ya4xt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_11ifq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ya4xt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ntk5f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t5jmo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ntk5f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t5jmo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_11ifq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ya4xt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_11ifq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ya4xt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_11ifq")
+}],
+"loop": true,
+"name": &"default",
+"speed": 15.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ntk5f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t5jmo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ntk5f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t5jmo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ntk5f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t5jmo")
+}],
+"loop": false,
+"name": &"fire2",
+"speed": 15.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": null
+}],
+"loop": true,
+"name": &"invisible",
+"speed": 5.0
+}]
+
+[node name="FireOilBarrel" type="Area2D" groups=["oilfirebarrel"]]
+script = ExtResource("1_wuiia")
+
+[node name="Collision" type="CollisionShape2D" parent="."]
+position = Vector2(0, -6)
+shape = SubResource("RectangleShape2D_hq6kc")
+
+[node name="Fire" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+position = Vector2(1, -14)
+sprite_frames = SubResource("SpriteFrames_4bc5j")
+animation = &"fire2"
+autoplay = "invisible"
+script = ExtResource("2_s4ob2")
+
+[node name="OilBarrel" type="Sprite2D" parent="."]
+z_index = 5
+texture_filter = 1
+position = Vector2(0, 2)
+texture = ExtResource("3_g4a63")
+
+[connection signal="animation_finished" from="Fire" to="Fire" method="_on_animation_finished"]
